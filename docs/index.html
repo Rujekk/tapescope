@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapeScope — TapeOut Circuit Explorer &amp; Verification Attestations</title>
+<meta name="description" content="TapeScope explores TapeOut processors and circuits on X Layer mainnet (read-only) and anchors circuit-verification attestations on X Layer testnet.">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root{
+    --bg:#070a14; --panel:#0d1220; --panel2:#111830; --line:#1e2a4a;
+    --gold:#f2c14e; --gold2:#ffd98a; --text:#e8ecf5; --muted:#93a0bd;
+    --ok:#57d977; --warn:#ffb84d; --bad:#ff6b6b; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--gold2)}
+  header{display:flex;gap:16px;align-items:center;padding:22px 20px 8px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+  header img{width:64px;height:64px;border-radius:14px}
+  h1{font-size:30px;margin:0;letter-spacing:.3px}
+  h1 .gold{color:var(--gold)}
+  .tagline{color:var(--muted);margin:2px 0 0}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted)}
+  .badge b{color:var(--gold2);font-weight:600}
+  main{max-width:1180px;margin:0 auto;padding:12px 20px 48px}
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 18px;color:var(--muted);font-size:13px}
+  .bar .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);display:inline-block}
+  button{background:var(--gold);color:#191104;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+  button.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+  button:disabled{opacity:.5;cursor:default}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+  .card h2{margin:0 0 4px;font-size:18px}
+  .card h2 .sub{color:var(--muted);font-size:12.5px;font-weight:400}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:500}
+  td.k{color:var(--muted);width:42%}
+  .mono{font-family:var(--mono);font-size:12.5px;word-break:break-all}
+  .num{font-variant-numeric:tabular-nums}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+  .stat .v{font-size:26px;font-weight:700;color:var(--gold2)}
+  .stat .l{color:var(--muted);font-size:12.5px}
+  .clickable{cursor:pointer}
+  .clickable:hover td{background:var(--panel2)}
+  .sel td{background:var(--panel2)}
+  input,select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;font-size:14px}
+  .form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  .result{margin-top:10px;font-size:14px}
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+  .small{font-size:12.5px;color:var(--muted)}
+  .err{color:var(--bad);font-size:13px}
+  footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="TapeScope logo">
+  <div>
+    <h1>Tape<span class="gold">Scope</span></h1>
+    <p class="tagline">The circuit explorer &amp; verification-attestation layer for <b>TapeOut</b> on X Layer.</p>
+    <div class="badges">
+      <span class="badge">Data: <b>TapeOut on X Layer mainnet (chain 196) — read-only</b></span>
+      <span class="badge">Attestations: <b>our registry on X Layer testnet (chain 1952)</b></span>
+      <span class="badge">No wallet. No keys. No writes to mainnet. Ever.</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="bar">
+    <span><span class="dot"></span> <span id="net-status">Connecting to X Layer mainnet RPC…</span></span>
+    <span id="block-info"></span>
+    <button class="ghost" id="refresh">↻ Refresh</button>
+    <span id="scan-info"></span>
+  </div>
+
+  <section class="stats">
+    <div class="stat"><div class="v num" id="st-processors">—</div><div class="l">Processors registered in the TapeOut factory</div></div>
+    <div class="stat"><div class="v num" id="st-circuits">—</div><div class="l">Circuits taped out (sum of per-processor counts, live scan)</div></div>
+    <div class="stat"><div class="v num" id="st-market-fee">—</div><div class="l">Circuit market fee</div></div>
+    <div class="stat"><div class="v num" id="st-listings">—</div><div class="l">Next market listing ID</div></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>TapeOut Factory <span class="sub">processor registry · <span class="mono">0x1f09…760761</span></span></h2>
+      <table id="factory-table"><tbody><tr><td class="k">Loading…</td><td></td></tr></tbody></table>
+      <p class="small">The factory is an upgradeable (EIP-1967) proxy. TapeScope shows the current implementation and seal status so you can see whether the rules can still change.</p>
+    </section>
+    <section class="card">
+      <h2>Circuit Market <span class="sub">circuit NFT marketplace · <span class="mono">0xd89f…75DB</span></span></h2>
+      <table id="market-table"><tbody><tr><td class="k">Loading…</td><td></td></tr></tbody></table>
+      <p class="small">Fees and counters read live from the market contract at the pinned block shown above — every number on this page comes from an <span class="mono">eth_call</span> made by your browser.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Processors</h2>
+    <p class="small">Every processor is its own contract, resolved from the factory by index. Click a row for full detail. Transistor “supply” is the processor's transistor-token minted count vs. its cap.</p>
+    <div style="overflow-x:auto">
+    <table id="proc-table">
+      <thead><tr><th>#</th><th>Name</th><th>Processor contract</th><th>Circuits</th><th>Creator</th><th>Transistors minted / cap</th></tr></thead>
+      <tbody><tr><td colspan="6">Loading…</td></tr></tbody>
+    </table>
+    </div>
+    <div class="form"><button class="ghost" id="load-more">Load more processors</button><span class="small" id="proc-progress"></span></div>
+    <div id="proc-detail"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Circuit lookup</h2>
+      <p class="small">Circuits are ERC-721 tokens inside their processor contract. TapeOut circuit IDs start at 1. A lookup resolves the circuit's current holder via <span class="mono">ownerOf</span>.</p>
+      <div class="form">
+        <label>Processor # <input id="lk-index" type="number" min="0" value="0" style="width:90px"></label>
+        <label>Circuit ID <input id="lk-circuit" type="number" min="1" value="1" style="width:110px"></label>
+        <button id="lk-go">Look up</button>
+      </div>
+      <div class="result" id="lk-result"></div>
+    </section>
+    <section class="card">
+      <h2>Verify a processor address</h2>
+      <p class="small">Paste any address to check it against the factory's own registry (<span class="mono">isCPU</span>) — the first line of defense against look-alike contracts and name-collision tokens.</p>
+      <div class="form">
+        <input id="vf-addr" type="text" placeholder="0x…" style="flex:1;min-width:260px" class="mono">
+        <button id="vf-go">Verify</button>
+      </div>
+      <div class="result" id="vf-result"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Verification attestations <span class="sub">TapeScopeRegistry — our contract, X Layer testnet (1952)</span></h2>
+    <div id="attest-body">
+      <p>Anyone who re-checks a circuit's on-chain data can anchor a signed, timestamped attestation — <i>processor + circuit ID + keccak256 hash of the verified circuit data + verdict (Verified / Flagged / Informational)</i> — in the TapeScopeRegistry contract. Attestations are permanent, attributable and revocable by their author, building the public track record that circuit buyers, marketplaces and DeWEB hosts can price trust on.</p>
+      <p id="attest-status"><span class="spin"></span> Checking registry status on testnet…</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Honesty labels.</b> All processor, circuit, factory and market data on this page is read live from <b>TapeOut contracts on X Layer mainnet</b> via the public RPC — read-only; TapeScope never writes to mainnet and never asks for a wallet or keys. The attestation registry is <b>our own contract on X Layer testnet</b>; it stores references and hashes only, and records <i>claims with provenance</i> — an attestation is evidence that a named attester checked a circuit, not a guarantee by TapeScope. Contract addresses: factory <span class="mono">0x1f09daefa827f02cbb40967cc91b259763760761</span> · market <span class="mono">0xd89f358c48a7B632c9845af2a02A32eB90DD75DB</span> (X Layer mainnet). Built for the OKX X Layer TapeOut Accelerate hackathon.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
