@@ -21,4 +21,4 @@ Source: https://web3.okx.com/xlayer/build-x-series (fetched live)
 - Title: "OKX X Layer TapeOut Accelerate: Tapeout Registration"; form confirms deadline Dec 7, 11:59PM UTC (= Dec 8 07:59 WITA).
 - Submitting REQUIRES a signed-in Google account (logo file upload). No OKX account needed.
 - Fields (* = required): Full Name*, Nationality*, Project name*, Logo upload 256x256 <=10MB*, Telegram handle*, Project X Account*, Team contact email*, Team size (max 4)*, Team background*, Elevator pitch*, GitHub repo link*, Demo video link (max 3 min)*, Project website (optional).
-- Known answers: Full Name Jamaludin; Nationality Indonesia; Telegram @ForbinN; Email syngnaniii@gmail.com; Team size 1 (solo). OPEN: Project X Account (his personal @Rujekkkk vs a new project account — HIS decision; X actions need his explicit order).
+- Known answers: Full Name Jamaludin; Nationality Indonesia; Telegram @ForbinN; Email syngnaniii@gmail.com; Team size 1 (solo). RESOLVED 2026-12-01 20:40 WITA: Project X Account = his personal @Rujekkkk (his one-word answer).

@@ -33,7 +33,7 @@ Upload: SUBMISSION/logo.png (256×256 PNG, 15 KB)
 
 **Project X Account** *
 ```
-TBD
+@Rujekkkk (https://x.com/Rujekkkk)
 ```
 *(Decision reserved for the user — personal @Rujekkkk vs. a new project account. Do not submit until he chooses.)*
 

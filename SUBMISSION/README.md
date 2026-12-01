@@ -49,8 +49,10 @@ verifiers anchor signed, timestamped verdicts about specific circuits.
 ## Honesty labels
 
 - Explorer data: **TapeOut on X Layer mainnet (196), read-only.**
-- Attestation registry: **our contract on X Layer testnet (1952)** — staged
-  for deployment (tests 10/10, fork deployment proven; faucet claim is the
-  one remaining human step, documented in the repo README).
+- Attestation registry: **our contract on X Layer testnet (1952)** —
+  deployed at `0x56e38555babf525eb1a65b9ffb4f8589d1d13335` (tests 10/10;
+  first attestation recorded on-chain, tx
+  `0xaff0855ef9b971ec7230e8f79c9f50161d1f58452e143bb4e67ce577145ad1dd`,
+  read back and verified).
 - No mainnet writes, no wallet requirement, no fabricated numbers: if a read
   fails, the app shows less — never an estimate dressed as data.

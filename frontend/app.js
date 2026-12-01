@@ -11,7 +11,7 @@ const FACTORY = "0x1f09daefa827f02cbb40967cc91b259763760761";
 const MARKET = "0xd89f358c48a7B632c9845af2a02A32eB90DD75DB";
 const IMPL_SLOT = "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc";
 /* TapeScopeRegistry on X Layer testnet (1952). null = deployment staged, see README. */
-const REGISTRY_ADDRESS = null;
+const REGISTRY_ADDRESS = "0x56e38555babf525eb1a65b9ffb4f8589d1d13335";
 
 const SEL = {
   cpuCount: "0xa94da8a7", cpuAt: "0x4bc7cbbd", isCPU: "0x5f5a364f",
