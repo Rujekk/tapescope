@@ -64,7 +64,7 @@ https://github.com/Rujekk/tapescope
 
 **Demo video link (max 3 min)** *
 ```
-PENDING — parent uploads to YouTube
+https://youtu.be/dT79LGyFvb0
 ```
 
 **Project website** (optional)
