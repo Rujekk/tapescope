@@ -36,9 +36,12 @@ half with live chain reads and the trust half with attestations.
   (`contracts/src/TapeScopeRegistry.sol`): permissionless attestations
   (processor, circuit ID, keccak256 data hash, verdict, attester, timestamp,
   evidence URI), revocable by the author, indexed per circuit and per
-  attester. **10/10 Foundry tests pass**; the deploy pipeline is proven
-  end-to-end on a local fork of X Layer testnet. On-testnet deployment is
-  staged on the official faucet claim — see “Deploy the registry” below.
+  attester. **10/10 Foundry tests pass**; the registry is **deployed on
+  X Layer testnet (chainId 1952)** at
+  `0x56e38555babf525eb1a65b9ffb4f8589d1d13335`, with the first attestation
+  recorded on-chain (tx
+  `0xaff0855ef9b971ec7230e8f79c9f50161d1f58452e143bb4e67ce577145ad1dd`) and
+  read back verified — see “Deploy the registry” below.
 
 ## Honesty labels (also shown in the app)
 

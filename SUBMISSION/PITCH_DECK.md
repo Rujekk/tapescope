@@ -105,10 +105,11 @@ Verifier ──tx──► TapeScopeRegistry (X Layer testnet 1952)
 
 **Now (event window):** live mainnet explorer (factory, market, all
 processors, circuit lookup, address verification); registry contract with
-10/10 Foundry tests and a fork-proven deploy; testnet deployment staged on
-the faucet claim (documented one-command deploy).
+10/10 Foundry tests, **deployed on X Layer testnet**
+(`0x56e38555babf525eb1a65b9ffb4f8589d1d13335`) with the first attestation
+already recorded on-chain and verified by read-back.
 
-**Next:** deploy registry on testnet → open public attestations → watch/alert
+**Next:** open public attestations → watch/alert
 service → mainnet registry once attestation demand is proven → Pro API.
 
 **Ask:** TapeOut Accelerate prize + introductions to the TapeOut team and

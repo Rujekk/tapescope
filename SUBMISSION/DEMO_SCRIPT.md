@@ -44,8 +44,8 @@ the script, which is the point.
 > TapeScopeRegistry. It's permanent, attributable, and revocable only by its
 > author, so reputations compound in public.”
 > SCREEN: attestation panel; cut to the contract + `forge test` output
-> (10/10 passing); show the honest status line (testnet deployment staged on
-> the faucet claim, one-command deploy in the repo).
+> (10/10 passing); show the registry's live testnet status (deployed at
+> `0x56e38555babf525eb1a65b9ffb4f8589d1d13335`, first attestation on-chain).
 
 **2:30–2:45 — Close**
 > VO: “TapeScope: explore every TapeOut circuit, verify before you trust,

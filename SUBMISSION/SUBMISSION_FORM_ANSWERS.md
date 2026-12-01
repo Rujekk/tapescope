@@ -35,7 +35,7 @@ Upload: SUBMISSION/logo.png (256×256 PNG, 15 KB)
 ```
 @Rujekkkk (https://x.com/Rujekkkk)
 ```
-*(Decision reserved for the user — personal @Rujekkkk vs. a new project account. Do not submit until he chooses.)*
+*(Resolved 2026-12-01 by the user: use his personal @Rujekkkk.)*
 
 **Team contact email** *
 ```
@@ -59,17 +59,17 @@ TapeScope is the trust layer for TapeOut on X Layer: a live circuit explorer tha
 
 **GitHub repo link** *
 ```
-[PLACEHOLDER — insert the public GitHub repo URL once the TapeScope repo is published]
+https://github.com/Rujekk/tapescope
 ```
 
 **Demo video link (max 3 min)** *
 ```
-[PLACEHOLDER — insert the video URL after recording with SUBMISSION/DEMO_SCRIPT.md]
+PENDING — parent uploads to YouTube
 ```
 
 **Project website** (optional)
 ```
-[OPTIONAL — insert the static hosting URL (e.g. GitHub Pages) once frontend/ is deployed; the app is a dependency-free static site]
+https://rujekk.github.io/tapescope/
 ```
 
 ---
@@ -79,5 +79,5 @@ TapeScope is the trust layer for TapeOut on X Layer: a live circuit explorer tha
 - TapeOut factory (X Layer mainnet): `0x1f09daefa827f02cbb40967cc91b259763760761` — 466 processors at block 77,359,302.
 - TapeOut circuit market (X Layer mainnet): `0xd89f358c48a7B632c9845af2a02A32eB90DD75DB` — fee 100 bps, next listing ID 4.
 - TapeScope uses TapeOut **on-chain data on X Layer** via public-RPC `eth_call` (factory `cpuCount`/`cpuAt`/`isCPU`, per-processor `name`/`nextId`/`TAPEOUT_FEE`/`transistors`, transistor `creator`/`minted`/`supplyCap`/`mintPrice`, circuit `ownerOf`, market `feeBps`/`nextListingId`) — the integration route the event FAQ sanctions for apps/tools.
-- TapeScopeRegistry (our contract): X Layer **testnet** (chainId 1952) — built, 10/10 Foundry tests passing, deployment pipeline proven on a local testnet fork; on-testnet deployment is staged on the official faucet claim (documented in the repo README). Registry address: `[insert after deploy]`.
+- TapeScopeRegistry (our contract): X Layer **testnet** (chainId 1952) — built, 10/10 Foundry tests passing, DEPLOYED at `0x56e38555babf525eb1a65b9ffb4f8589d1d13335`; first attestation recorded on-chain (tx `0xaff0855ef9b971ec7230e8f79c9f50161d1f58452e143bb4e67ce577145ad1dd`, read back and verified). Live app: https://rujekk.github.io/tapescope/ — source: https://github.com/Rujekk/tapescope
 - No entry fee, no mainnet spend, no wallet connection was needed to build or run TapeScope's explorer.
