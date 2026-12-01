@@ -1,0 +1,10 @@
+# Foundry build artifacts (regenerable; the script cache dir can hold sensitive values)
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+
+# Never commit keys or env files. The deployer key lives OUTSIDE this repo in
+# ~/workspace/okx-xlayer-tapeout-keys/ (mode 600) by design.
+*.key
+*.env
+*-wallet.txt
